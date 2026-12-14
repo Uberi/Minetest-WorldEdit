@@ -335,14 +335,14 @@ function worldedit.orient(pos1, pos2, angle)
 							paramtype2 == "colorwallmounted" then
 						local orient = node.param2 % 8
 						node.param2 = node.param2 - orient +
-								wallmounted_substitution[orient + 1]
+								(wallmounted_substitution[orient + 1] or 0)
 						swap_node(pos, node)
 						count = count + 1
 					elseif paramtype2 == "facedir" or
 							paramtype2 == "colorfacedir" then
 						local orient = node.param2 % 32
 						node.param2 = node.param2 - orient +
-								facedir_substitution[orient + 1]
+								(facedir_substitution[orient + 1] or 0)
 						swap_node(pos, node)
 						count = count + 1
 					end
